@@ -121,6 +121,7 @@ const home = `<main id="main">
 writeFileSync(join(output, "help.html"), page({ title: "Руководство пользователя GeoCore.Vista", summary: intro, url: helpUrl, content: home, home: true }));
 
 function article(guide, previous, next) {
+  const related = guides.find((entry) => entry.id === guide.related);
   const body = guide.sections.map(([heading, steps], i) => `<section id="step-${i + 1}">
     <h2>${escape(heading)}</h2>
     <ol class="steps">${steps.map((step) => `<li>${plain(step)}</li>`).join("")}</ol>
@@ -141,6 +142,7 @@ function article(guide, previous, next) {
       <article>
         <h1>${escape(guide.title)}</h1>
         <p class="lead">${escape(guide.summary)}</p>
+        ${related ? `<p class="note"><a href="${guidePath(related)}">${escape(related.title)}</a></p>` : ""}
         ${body}
         ${guide.note ? `<p class="note">${plain(guide.note)}</p>` : ""}
         ${figure}
