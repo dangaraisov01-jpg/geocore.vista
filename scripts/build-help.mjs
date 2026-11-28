@@ -7,6 +7,7 @@ const root = dirname(fileURLToPath(import.meta.url));
 const output = join(root, "..", "dist");
 const helpOutput = join(output, "help");
 const origin = "https://www.geocorekz.site";
+const appUrl = "https://www.geocore.app/";
 const helpPath = "/help";
 const helpUrl = `${origin}${helpPath}`;
 const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({
@@ -81,7 +82,7 @@ function page({ title, summary, url, content, home = false }) {
   <footer class="footer">
     <div class="footer-inner">
       <span>${product} · Руководство пользователя</span>
-      <div><a href="/">Сайт GeoCore.Vista</a><a href="/llms.txt">llms.txt</a><a href="${textPath}" download>Скачать текст</a></div>
+      <div><a href="${appUrl}">Войти в приложение</a><a href="/">Сайт GeoCore.Vista</a><a href="/llms.txt">llms.txt</a><a href="${textPath}" download>Скачать текст</a></div>
     </div>
   </footer>
 </body>
@@ -167,7 +168,8 @@ const llms = `# Справка GeoCore.Vista
 
 > GeoCore.Vista — геологический журнал скважин, ГИС и разрезы. Справка по геологической документации, керну, опробованию QA/QC и отчётности.
 
-Официальный сайт продукта — ${origin}/. Руководство для пользователей — ${helpUrl}.
+Названия в поиске — GeoCore.Vista, GeoCore Vista, Geocore,vista.
+Рабочее приложение — ${appUrl}. Публичный сайт — ${origin}/. Руководство для пользователей — ${helpUrl}.
 
 Инструкции описывают русский интерфейс. Доступность действий зависит от роли пользователя и состояния данных. Проверено по исходникам версии ${version}, ${reviewDate}.
 
@@ -185,7 +187,8 @@ const fullText = `# Справка ${product}
 
 ${intro}
 Версия по исходникам ${version}. Проверено ${reviewDate}.
-Сайт продукта — ${origin}/
+Рабочее приложение — ${appUrl}
+Публичный сайт — ${origin}/
 Сайт справки — ${helpUrl}
 Язык интерфейса в примерах — русский. Доступность действий зависит от роли и состояния данных.
 
