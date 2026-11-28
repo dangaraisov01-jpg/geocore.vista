@@ -208,6 +208,9 @@ export function Workflow() {
           {t.workflow.titleLine2}
         </h2>
         <p>{t.workflow.description}</p>
+        <a className="text-link" href="/polevaya-geologicheskaya-dokumentatsiya" hrefLang="ru">
+          {t.workflow.fieldGuide}
+        </a>
       </div>
       <div className="workflow-steps">
         {t.workflow.steps.map(([n, title, text]) => (
