@@ -65,6 +65,7 @@ export const translations = {
       titleLine2: "Весь рабочий цикл.",
       description:
         "Единая цепочка данных: от полевого описания керна до сводных ведомостей и производственных актов.",
+      fieldGuide: "Полевая геологическая документация в GeoCore.Vista",
       steps: [
         ["01", "Организуйте", "Проект, участки, паспорта скважин."],
         ["02", "Документируйте", "Рейсы, интервалы и наблюдения."],
@@ -406,6 +407,7 @@ export const translations = {
       titleLine2: "Толық жұмыс циклі.",
       description:
         "Бірыңғай деректер тізбегі: кернді далалық сипаттаудан бастап жиынтық ведомостар мен өндірістік актілерге дейін.",
+      fieldGuide: "GeoCore.Vista жүйесіндегі далалық геологиялық құжаттама (орыс тілінде)",
       steps: [
         ["01", "Ұйымдастырыңыз", "Жоба, учаскелер, ұңғыма төлқұжаттары."],
         ["02", "Құжаттаңыз", "Рейстер, интервалдар және бақылаулар."],
@@ -746,6 +748,7 @@ export const translations = {
       titleLine2: "The complete lifecycle.",
       description:
         "A continuous data chain: from field core description to consolidated tables and statutory drillhole certificates.",
+      fieldGuide: "Field geological documentation in GeoCore.Vista (in Russian)",
       steps: [
         ["01", "Organize", "Project, prospects, drillhole collars."],
         ["02", "Log", "Runs, intervals, and geological observations."],

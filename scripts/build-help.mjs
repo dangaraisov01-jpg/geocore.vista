@@ -2,6 +2,12 @@ import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { groups, guides } from "./help/guides.mjs";
+import {
+  fieldDocumentationContent,
+  fieldDocumentationPath,
+  fieldDocumentationSummary,
+  fieldDocumentationTitle,
+} from "./help/field-documentation.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const output = join(root, "..", "dist");
@@ -37,8 +43,8 @@ function nav(active) {
     </div>`).join("")}</nav>`;
 }
 
-function page({ title, summary, url, content, home = false }) {
-  const pageTitle = `${title} · Справка ${product}`;
+function page({ title, summary, url, content, home = false, titleSuffix = `Справка ${product}` }) {
+  const pageTitle = `${title} · ${titleSuffix}`;
   const data = {
     "@context": "https://schema.org",
     "@type": home ? "CollectionPage" : "TechArticle",
@@ -120,6 +126,15 @@ const home = `<main id="main">
 </main>`;
 
 writeFileSync(join(output, "help.html"), page({ title: "Руководство пользователя GeoCore.Vista", summary: intro, url: helpUrl, content: home, home: true }));
+const fieldDocumentationUrl = `${origin}${fieldDocumentationPath}`;
+writeFileSync(join(output, `${fieldDocumentationPath.slice(1)}.html`), page({
+  title: fieldDocumentationTitle,
+  summary: fieldDocumentationSummary,
+  url: fieldDocumentationUrl,
+  content: fieldDocumentationContent,
+  home: true,
+  titleSuffix: product,
+}));
 
 function article(guide, previous, next) {
   const related = guides.find((entry) => entry.id === guide.related);
@@ -173,6 +188,10 @@ const llms = `# Справка GeoCore.Vista
 
 Инструкции описывают русский интерфейс. Доступность действий зависит от роли пользователя и состояния данных. Проверено по исходникам версии ${version}, ${reviewDate}.
 
+## Обзор продукта
+
+- [${fieldDocumentationTitle}](${fieldDocumentationUrl}): рабочий процесс, офлайн-режим и примеры выгрузок.
+
 ## Инструкции
 
 ${guides.map((guide) => `- [${guide.title}](${urlFor(guide)}): ${guide.summary}`).join("\n")}
@@ -204,6 +223,6 @@ writeFileSync(join(helpOutput, textFile), fullText);
 writeFileSync(join(output, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
 writeFileSync(join(output, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[`${origin}/`, helpUrl, ...guides.map(urlFor)].map((url) => `  <url><loc>${escape(url)}</loc><lastmod>2026-11-28</lastmod></url>`).join("\n")}
+${[`${origin}/`, fieldDocumentationUrl, helpUrl, ...guides.map(urlFor)].map((url) => `  <url><loc>${escape(url)}</loc><lastmod>2026-11-28</lastmod></url>`).join("\n")}
 </urlset>\n`);
 console.log(`Built ${guides.length} guides, home, crawler files and a full-text guide.`);
