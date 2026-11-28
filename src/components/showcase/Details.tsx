@@ -211,7 +211,7 @@ export function FAQ() {
         </p>
       </div>
       <div className="faq-list">
-        {t.faq.questions.map(([q, a], i) => (
+        {t.faq.questions.map(([q, a, guide], i) => (
           <details key={i}>
             <summary>
               <span className="mono">0{i + 1}</span>
@@ -220,7 +220,15 @@ export function FAQ() {
                 +
               </span>
             </summary>
-            <p>{a}</p>
+            <p>
+              {a}
+              {guide && (
+                <>
+                  {" "}
+                  <a href={guide.href} hrefLang="ru">{guide.label}</a>
+                </>
+              )}
+            </p>
           </details>
         ))}
       </div>

@@ -8,6 +8,9 @@ import {
 
 export type Lang = "ru" | "kk" | "en";
 
+type FaqEntry = [question: string, answer: string, guide?: { href: string; label: string }];
+const boreholeGuidePath = "/help/sozdat-skvazhinu";
+
 export const LANG_LABELS: { code: Lang; label: string; name: string }[] = [
   { code: "ru", label: "RU", name: "Русский" },
   { code: "kk", label: "KZ", name: "Қазақша" },
@@ -329,6 +332,11 @@ export const translations = {
           "С проекта и паспорта скважины: координаты, параметры бурения и идентификатор. Затем добавляются рейсы, геологические интервалы, опробование и контрольные записи. Карта, разрезы и документы используют этот общий контекст.",
         ],
         [
+          "Как создать скважину и добавить геологические слои в GeoCore.Vista?",
+          "Откройте «Проекты» и папку проекта. Нажмите «Добавить скважину», введите номер (BHID) и выберите «Создать и открыть». В «Журнале» откройте «Литология», заполните глубины и основную породу, затем нажмите «Сохранить и закрыть интервал».",
+          { href: boreholeGuidePath, label: "Пошаговая инструкция по созданию скважины" },
+        ],
+        [
           "Как перенести данные в другое геологическое ПО?",
           "Через выгрузку структурированных таблиц и настройку соответствующего шаблона импорта в принимающей программе. Паспорта, инклинометрия, литология и опробование передаются отдельными связанными наборами.",
         ],
@@ -336,7 +344,7 @@ export const translations = {
           "Что происходит при смене компьютера или браузера?",
           "Войдите в свой аккаунт и восстановите его ключ из облачной зашифрованной копии по личному мастер-паролю. ADMIN сверяет fingerprint ключа сотрудника и выдаёт доступ компании. Восстановление ключа не переносит неотправленные локальные черновики с другого устройства.",
         ],
-      ] as [string, string][],
+      ] as FaqEntry[],
     },
     footer: {
       closingEyebrow: "Свяжитесь с нами",
@@ -664,6 +672,11 @@ export const translations = {
           "Жоба мен ұңғыма төлқұжатынан: координаттар, бұрғылау параметрлері және идентификатор. Содан кейін рейстер, геологиялық интервалдар, сынама алу және бақылау жазбалары қосылады. Карта, қималар және құжаттар осы ортақ контексті пайдаланады.",
         ],
         [
+          "GeoCore.Vista жүйесінде ұңғыманы қалай ашып, геологиялық қабаттарды қалай енгізуге болады?",
+          "Жобаның бумасын ашып, ұңғыманы қосыңыз. Нөмірін (BHID) енгізіп, жаңа ұңғыманы ашыңыз. Литология журналында интервалдың тереңдіктері мен негізгі жынысын көрсетіп, интервалды сақтаңыз.",
+          { href: boreholeGuidePath, label: "Ұңғыма жасау нұсқаулығы (орыс тілінде)" },
+        ],
+        [
           "Деректерді басқа геологиялық БҚ-ға қалай көшіруге болады?",
           "Құрылымдалған кестелерді жүктеу және қабылдаушы бағдарламада тиісті импорт үлгісін баптау арқылы. Төлқұжаттар, инклинометрия, литология және сынама алу өзара байланысқан жеке жиынтықтармен беріледі.",
         ],
@@ -671,7 +684,7 @@ export const translations = {
           "Компьютерді немесе браузерді ауыстырғанда не болады?",
           "Аккаунтыңызға кіріп, жеке мастер-құпиясөз арқылы бұлттағы шифрланған көшірмеден оның кілтін қалпына келтіріңіз. ADMIN қызметкер кілтінің fingerprint-ін тексеріп, компания рұқсатын береді. Кілтті қалпына келтіру басқа құрылғыдағы жіберілмеген жергілікті жоба жазбаларын көшірмейді.",
         ],
-      ] as [string, string][],
+      ] as FaqEntry[],
     },
     footer: {
       closingEyebrow: "Бізбен байланысыңыз",
@@ -998,6 +1011,11 @@ export const translations = {
           "With a project and a drillhole collar card: coordinates, drilling parameters, and hole ID. Runs, geological intervals, sampling, and QA/QC records are then logged against that hole. Maps, cross-sections, and statutory certificates draw from this shared context.",
         ],
         [
+          "How do I create a borehole and log geological layers in GeoCore.Vista?",
+          "Open the project folder, add a borehole and enter its ID (BHID), then create and open the record. In the lithology log, enter the depth range and primary rock type, then save and close the interval.",
+          { href: boreholeGuidePath, label: "Step-by-step borehole guide (in Russian)" },
+        ],
+        [
           "How is data transferred to third-party geological software?",
           "Through structured table exports (COLLAR, SURVEY, LITHOLOGY, ASSAY) matched to the import template of your target modeling or GIS package. Collar, survey, lithology, and sampling records are exported as linked relational sets.",
         ],
@@ -1005,7 +1023,7 @@ export const translations = {
           "What happens when switching computers or browsers?",
           "Sign in to your account and restore your encryption key from the encrypted cloud backup using your personal master password. An ADMIN verifies the employee's key fingerprint to grant company access. Key recovery does not transfer unsynced local drafts from another device.",
         ],
-      ] as [string, string][],
+      ] as FaqEntry[],
     },
     footer: {
       closingEyebrow: "Get in touch",
