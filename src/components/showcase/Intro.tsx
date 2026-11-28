@@ -124,6 +124,9 @@ export function Hero() {
               {t.hero.cta} <ArrowDown size={18} />
             </a>
             <div className="hero-contacts">
+              <a className="text-link light" href="https://www.geocore.app/">
+                {t.hero.openApp}
+              </a>
               <a
                 className="text-link light"
                 href={CONTACT_WHATSAPP_URL}

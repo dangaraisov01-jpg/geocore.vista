@@ -43,6 +43,7 @@ export const translations = {
       description:
         "GeoCore.Vista — геологический журнал скважин, ГИС и разрезы. Проекты, геологическая документация и контроль данных в одной системе для участка и офиса.",
       cta: "Посмотреть возможности",
+      openApp: "Войти в GeoCore.Vista",
       proposalCta: "Получить коммерческое предложение",
       bottomSubLine1: "Создано вокруг",
       bottomSubLine2: "реальной работы геолога",
@@ -383,6 +384,7 @@ export const translations = {
       description:
         "Жобалар, геологиялық құжаттама және деректерді бақылау — бір жүйеде. Учаскеде, кеңседе және командалар арасында.",
       cta: "Мүмкіндіктерді көру",
+      openApp: "GeoCore.Vista жүйесіне кіру",
       proposalCta: "Коммерциялық ұсыныс алу",
       bottomSubLine1: "Геологтың нақты",
       bottomSubLine2: "жұмысы негізінде жасалған",
@@ -723,6 +725,7 @@ export const translations = {
       description:
         "Projects, geological logging, and data validation in one environment. At the drill site, in the office, and across teams.",
       cta: "Explore capabilities",
+      openApp: "Sign in to GeoCore.Vista",
       proposalCta: "Get commercial proposal",
       bottomSubLine1: "Built around",
       bottomSubLine2: "real field geology workflows",
