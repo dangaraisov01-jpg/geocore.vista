@@ -29,6 +29,7 @@ export const translations = {
         ["Результат", "#output"],
         ["Для команды", "#team"],
         ["Вопросы", "#faq"],
+        ["Справка", "/help"],
       ] as [string, string][],
     },
     hero: {
@@ -37,7 +38,7 @@ export const translations = {
       titleLine2: "до готового",
       titleAccent: "акта.",
       description:
-        "Проекты, геологическая документация и контроль данных — в одной системе. На участке, в офисе и между командами.",
+        "GeoCore.Vista — геологический журнал скважин, ГИС и разрезы. Проекты, геологическая документация и контроль данных в одной системе для участка и офиса.",
       cta: "Посмотреть возможности",
       proposalCta: "Получить коммерческое предложение",
       bottomSubLine1: "Создано вокруг",
@@ -363,6 +364,7 @@ export const translations = {
         ["Нәтиже", "#output"],
         ["Команда үшін", "#team"],
         ["Сұрақтар", "#faq"],
+        ["Анықтама", "/help"],
       ] as [string, string][],
     },
     hero: {
@@ -697,6 +699,7 @@ export const translations = {
         ["Deliverables", "#output"],
         ["For Teams", "#team"],
         ["FAQ", "#faq"],
+        ["Help", "/help"],
       ] as [string, string][],
     },
     hero: {
