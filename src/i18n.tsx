@@ -26,11 +26,11 @@ export const translations = {
       langAria: "Выбор языка",
       menuOpen: "Открыть меню",
       menuClose: "Закрыть меню",
-      proposalBtn: "Получить КП",
+      contactBtn: "Запросить демо",
       nav: [
         ["Возможности", "#capabilities"],
-        ["Результат", "#output"],
         ["Для команды", "#team"],
+        ["Результат", "#output"],
         ["Вопросы", "#faq"],
         ["Справка", "/help"],
       ] as [string, string][],
@@ -44,7 +44,7 @@ export const translations = {
         "GeoCore.Vista — геологический журнал скважин, ГИС и разрезы. Проекты, геологическая документация и контроль данных в одной системе для участка и офиса.",
       cta: "Посмотреть возможности",
       openApp: "Войти в GeoCore.Vista",
-      proposalCta: "Получить коммерческое предложение",
+      contactCta: "Запросить демонстрацию в WhatsApp",
       bottomSubLine1: "Создано вокруг",
       bottomSubLine2: "реальной работы геолога",
       coreAlt:
@@ -352,7 +352,7 @@ export const translations = {
       closingEyebrow: "Свяжитесь с нами",
       closingTitleLine1: "Связаться с командой",
       closingTitleLine2: "Geocore.vista",
-      closingProposalBtn: "Получить коммерческое предложение",
+      closingContactBtn: "Написать в WhatsApp",
       closingCaption: "WhatsApp и почта для связи и подключения",
       topAria: "Начало страницы",
       tagline: "Рабочая среда геологической документации",
@@ -368,11 +368,11 @@ export const translations = {
       langAria: "Тілді таңдау",
       menuOpen: "Мәзірді ашу",
       menuClose: "Мәзірді жабу",
-      proposalBtn: "КҰ алу",
+      contactBtn: "Демо сұрау",
       nav: [
         ["Мүмкіндіктер", "#capabilities"],
-        ["Нәтиже", "#output"],
         ["Команда үшін", "#team"],
+        ["Нәтиже", "#output"],
         ["Сұрақтар", "#faq"],
         ["Анықтама", "/help"],
       ] as [string, string][],
@@ -386,7 +386,7 @@ export const translations = {
         "Жобалар, геологиялық құжаттама және деректерді бақылау — бір жүйеде. Учаскеде, кеңседе және командалар арасында.",
       cta: "Мүмкіндіктерді көру",
       openApp: "GeoCore.Vista жүйесіне кіру",
-      proposalCta: "Коммерциялық ұсыныс алу",
+      contactCta: "WhatsApp-та демо сұрау",
       bottomSubLine1: "Геологтың нақты",
       bottomSubLine2: "жұмысы негізінде жасалған",
       coreAlt:
@@ -694,7 +694,7 @@ export const translations = {
       closingEyebrow: "Бізбен байланысыңыз",
       closingTitleLine1: "Geocore.vista командасымен",
       closingTitleLine2: "байланысу",
-      closingProposalBtn: "Коммерциялық ұсыныс алу",
+      closingContactBtn: "WhatsApp-қа жазу",
       closingCaption: "Байланыс және қосылу үшін WhatsApp пен пошта",
       topAria: "Беттің басы",
       tagline: "Геологиялық құжаттаманың жұмыс ортасы",
@@ -710,11 +710,11 @@ export const translations = {
       langAria: "Language switcher",
       menuOpen: "Open menu",
       menuClose: "Close menu",
-      proposalBtn: "Get Proposal",
+      contactBtn: "Request a demo",
       nav: [
         ["Capabilities", "#capabilities"],
-        ["Deliverables", "#output"],
         ["For Teams", "#team"],
+        ["Deliverables", "#output"],
         ["FAQ", "#faq"],
         ["Help", "/help"],
       ] as [string, string][],
@@ -728,7 +728,7 @@ export const translations = {
         "Projects, geological logging, and data validation in one environment. At the drill site, in the office, and across teams.",
       cta: "Explore capabilities",
       openApp: "Sign in to GeoCore.Vista",
-      proposalCta: "Get commercial proposal",
+      contactCta: "Request a demo on WhatsApp",
       bottomSubLine1: "Built around",
       bottomSubLine2: "real field geology workflows",
       coreAlt: "Drill core samples with quartz veining and oxidation zones",
@@ -1035,7 +1035,7 @@ export const translations = {
       closingEyebrow: "Get in touch",
       closingTitleLine1: "Connect with the",
       closingTitleLine2: "Geocore.vista team",
-      closingProposalBtn: "Get commercial proposal",
+      closingContactBtn: "Message on WhatsApp",
       closingCaption: "WhatsApp and email for inquiries and onboarding",
       topAria: "Top of page",
       tagline: "Geological logging & documentation workspace",
@@ -1049,29 +1049,25 @@ type I18nContextValue = {
   lang: Lang;
   setLang: (lang: Lang) => void;
   t: (typeof translations)["ru"];
-  proposalOpen: boolean;
-  setProposalOpen: (open: boolean) => void;
 };
 
 const I18nContext = createContext<I18nContextValue>({
   lang: "ru",
   setLang: () => {},
   t: translations.ru,
-  proposalOpen: false,
-  setProposalOpen: () => {},
 });
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [proposalOpen, setProposalOpen] = useState(false);
-  const [lang, setLangState] = useState<Lang>(() => {
+  const [lang, setLangState] = useState<Lang>("ru");
+
+  useEffect(() => {
     try {
       const saved = localStorage.getItem("geocore_lang");
-      if (saved === "ru" || saved === "kk" || saved === "en") return saved;
+      if (saved === "kk" || saved === "en") setLangState(saved);
     } catch {
       // ignore storage errors
     }
-    return "ru";
-  });
+  }, []);
 
   const setLang = (next: Lang) => {
     setLangState(next);
@@ -1092,8 +1088,6 @@ export function I18nProvider({ children }: { children: ReactNode }) {
         lang,
         setLang,
         t: translations[lang],
-        proposalOpen,
-        setProposalOpen,
       }}
     >
       {children}
