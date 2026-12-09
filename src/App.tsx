@@ -1,20 +1,20 @@
-import { Analytics } from "@vercel/analytics/next";
+import { Analytics } from "@vercel/analytics/react";
 import { Header, Hero, Workflow } from "./components/showcase/Intro";
 import {
   ProductShowcase,
   RealResults,
 } from "./components/showcase/ProductShowcase";
 import {
-  FieldAndTeam,
+  Modules,
   Output,
+  FieldAndTeam,
   FAQ,
   Footer,
 } from "./components/showcase/Details";
-import { CommercialProposalModal } from "./components/showcase/CommercialProposalModal";
 import { I18nProvider, useI18n } from "./i18n";
 
 function PageContent() {
-  const { t, proposalOpen, setProposalOpen } = useI18n();
+  const { t } = useI18n();
   return (
     <>
       <a className="skip-link" href="#main">
@@ -26,15 +26,12 @@ function PageContent() {
         <Workflow />
         <ProductShowcase />
         <RealResults />
-        <Output />
+        <Modules />
         <FieldAndTeam />
+        <Output />
         <FAQ />
         <Footer />
       </main>
-      <CommercialProposalModal
-        open={proposalOpen}
-        onClose={() => setProposalOpen(false)}
-      />
     </>
   );
 }

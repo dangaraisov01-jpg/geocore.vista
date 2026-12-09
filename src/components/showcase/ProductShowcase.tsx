@@ -86,21 +86,16 @@ export function ProductShowcase() {
   return (
     <section className="product-section" id="capabilities">
       <div className="wrap">
-        <div className="product-heading">
-          <div>
-            <span className="eyebrow">{t.showcase.eyebrow}</span>
-            <h2>
-              {t.showcase.titleLine1}
-              <br />
-              <span>{t.showcase.titleAccent}</span>
-            </h2>
-          </div>
-          <p>
-            {t.showcase.subtitleLine1}
-            <br />
-            {t.showcase.subtitleLine2}
+        <div className="section-head">
+          <p className="eyebrow">{t.showcase.eyebrow}</p>
+          <h2>
+            {t.showcase.titleLine1} {t.showcase.titleAccent}
+          </h2>
+          <p className="lead">
+            {t.showcase.subtitleLine1} {t.showcase.subtitleLine2}
           </p>
         </div>
+        <div className="product-layout">
         <div
           className="product-tabs"
           role="tablist"
@@ -118,7 +113,7 @@ export function ProductShowcase() {
                 tabIndex={active === i ? 0 : -1}
                 onKeyDown={(e) => {
                   if (
-                    ["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)
+                    ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(e.key)
                   ) {
                     e.preventDefault();
                     const n =
@@ -127,7 +122,7 @@ export function ProductShowcase() {
                         : e.key === "End"
                           ? tabs.length - 1
                           : (i +
-                              (e.key === "ArrowRight" ? 1 : tabs.length - 1)) %
+                              (e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : tabs.length - 1)) %
                             tabs.length;
                     setActive(n);
                     document.getElementById(`tab-${n}`)?.focus();
@@ -136,9 +131,9 @@ export function ProductShowcase() {
                 onClick={() => setActive(i)}
                 className={active === i ? "active" : ""}
               >
-                <Icon size={17} />
-                {tab.name}
                 <span className="mono">0{i + 1}</span>
+                <Icon size={17} aria-hidden="true" />
+                {tab.name}
               </button>
             );
           })}
@@ -197,10 +192,10 @@ export function ProductShowcase() {
             />
           ) : null,
         )}
-        <div className="product-caption">
-          <span className="mono">{t.showcase.captionMono}</span>
-          <p>{t.showcase.captionText}</p>
         </div>
+        <p className="product-caption">
+          <ShieldCheck size={15} aria-hidden="true" /> {t.showcase.captionText}
+        </p>
       </div>
     </section>
   );
@@ -213,19 +208,13 @@ export function RealResults() {
   const result = results[selected];
   return (
     <section id="real-results" className="real-results wrap">
-      <div className="real-results-heading">
-        <div>
-          <span className="eyebrow">{t.realResults.eyebrow}</span>
-          <h2>
-            {t.realResults.titleLine1}
-            <br />
-            {t.realResults.titleLine2}
-          </h2>
-        </div>
-        <p>
-          {t.realResults.subtitleLine1}
-          <br />
-          {t.realResults.subtitleLine2}
+      <div className="section-head">
+        <p className="eyebrow">{t.realResults.eyebrow}</p>
+        <h2>
+          {t.realResults.titleLine1} {t.realResults.titleLine2}
+        </h2>
+        <p className="lead">
+          {t.realResults.subtitleLine1} {t.realResults.subtitleLine2}
         </p>
       </div>
       <div
@@ -256,7 +245,7 @@ export function RealResults() {
           <h3>{result.title}</h3>
           <p>{result.text}</p>
           <a
-            className="button result-download"
+            className="button button-primary result-download"
             href={`/examples/${result.download}`}
             download={result.download}
             onClick={async (e) => {

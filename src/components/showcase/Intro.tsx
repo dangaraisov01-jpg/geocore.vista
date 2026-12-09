@@ -1,37 +1,32 @@
 import { useState } from "react";
-import {
-  ArrowDown,
-  ArrowUpRight,
-  Menu,
-  X,
-  MoveUpRight,
-  FileText,
-} from "lucide-react";
+import { ArrowRight, MessageCircle, Menu, X } from "lucide-react";
 import { LANG_LABELS, useI18n } from "../../i18n";
 
 export const CONTACT_PHONE = "+77064101339";
 export const CONTACT_WHATSAPP_URL = "https://wa.me/message/J3WXITDCLBDZF1";
 export const CONTACT_EMAIL = "geocorevista@gmail.com";
+export const APP_URL = "https://www.geocore.app/";
+
 export function Brand({ light = false }: { light?: boolean }) {
   return (
     <span className={`brand ${light ? "brand-light" : ""}`}>
       <span className="brand-mark" aria-hidden="true">
-        <img src="/logos/geocore-logo.svg" alt="" width="38" height="38" />
+        <img src="/logos/geocore-logo.svg" alt="" width="34" height="34" />
       </span>
-      <span>
-        geocore<span className="brand-dot">.</span>
-        <b>vista</b>
+      <span className="brand-name">
+        GeoCore<b>.Vista</b>
       </span>
     </span>
   );
 }
+
 export function Header() {
   const [open, setOpen] = useState(false);
-  const { lang, setLang, t, setProposalOpen } = useI18n();
+  const { lang, setLang, t } = useI18n();
   return (
     <header className="header">
-      <div className="header-inner">
-        <a href="#" aria-label={t.header.homeAria}>
+      <div className="wrap header-inner">
+        <a href="#" className="header-brand" aria-label={t.header.homeAria}>
           <Brand />
         </a>
         <nav
@@ -45,24 +40,6 @@ export function Header() {
           ))}
         </nav>
         <div className="header-actions">
-          <div className="header-cta">
-            <button
-              type="button"
-              className="header-kp-btn"
-              onClick={() => setProposalOpen(true)}
-            >
-              <FileText size={14} />
-              {t.header.proposalBtn}
-            </button>
-            <a
-              href={CONTACT_WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {CONTACT_PHONE}
-            </a>
-            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-          </div>
           <div
             className="lang-switcher"
             role="group"
@@ -81,75 +58,72 @@ export function Header() {
               </button>
             ))}
           </div>
+          <a
+            className="button button-primary button-sm"
+            href={CONTACT_WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <MessageCircle size={16} aria-hidden="true" />
+            {t.header.contactBtn}
+          </a>
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-label={open ? t.header.menuClose : t.header.menuOpen}
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X size={22} /> : <Menu size={22} />}
+          </button>
         </div>
-        <button
-          className="menu-toggle"
-          aria-label={open ? t.header.menuClose : t.header.menuOpen}
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
-        >
-          {open ? <X /> : <Menu />}
-        </button>
       </div>
     </header>
   );
 }
+
 export function Hero() {
-  const { t, setProposalOpen } = useI18n();
+  const { t } = useI18n();
   return (
     <section className="hero">
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <div className="eyebrow">
-            <span className="status-dot" /> {t.hero.eyebrow}
-          </div>
+          <p className="eyebrow">{t.hero.eyebrow}</p>
           <h1>
             {t.hero.titleLine1}
             <br />
             {t.hero.titleLine2}
             <br />
-            <span>{t.hero.titleAccent}</span>
+            <em>{t.hero.titleAccent}</em>
           </h1>
           <p className="hero-description">{t.hero.description}</p>
           <div className="hero-actions">
-            <button
-              type="button"
-              className="button button-copper"
-              onClick={() => setProposalOpen(true)}
+            <a
+              className="button button-primary"
+              href={CONTACT_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <FileText size={18} />
-              {t.hero.proposalCta}
-            </button>
-            <a className="button button-outline-light" href="#capabilities">
-              {t.hero.cta} <ArrowDown size={18} />
+              <MessageCircle size={18} aria-hidden="true" />
+              {t.hero.contactCta}
             </a>
-            <div className="hero-contacts">
-              <a className="text-link light" href="https://www.geocore.app/">
-                {t.hero.openApp}
-              </a>
-              <a
-                className="text-link light"
-                href={CONTACT_WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {CONTACT_PHONE}
-              </a>
-              <a className="text-link light" href={`mailto:${CONTACT_EMAIL}`}>
-                {CONTACT_EMAIL}
-              </a>
-            </div>
+            <a className="button button-secondary" href={APP_URL}>
+              {t.hero.openApp} <ArrowRight size={18} aria-hidden="true" />
+            </a>
           </div>
-          <div className="hero-bottom">
-            <span className="mono">FIELD → DATA → INSIGHT</span>
-            <span>
-              {t.hero.bottomSubLine1}
-              <br />
-              {t.hero.bottomSubLine2}
-            </span>
-          </div>
+          <p className="hero-contact-line">
+            <a
+              href={CONTACT_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {CONTACT_PHONE}
+            </a>
+            <span aria-hidden="true">/</span>
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+          </p>
         </div>
-        <div className="hero-art">
+        <figure className="hero-figure">
           <img
             src="/images/core-hero-real.jpg"
             alt={t.hero.coreAlt}
@@ -157,71 +131,50 @@ export function Hero() {
             width="1200"
             height="896"
           />
-          <div className="hero-art-top mono">
-            <span>GEOCORE / MATERIAL STUDY</span>
-            <span>01—03</span>
-          </div>
-          <div className="art-cross" aria-hidden="true">
-            +
-          </div>
-          <div className="hero-art-bottom">
-            <div className="sample-rule">
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-            </div>
-            <span className="mono">{t.hero.coreRule}</span>
-          </div>
-          <div className="floating-note">
-            <MoveUpRight size={20} />
-            <span>
-              {t.hero.floatingLine1}
-              <br />
-              <strong>{t.hero.floatingStrong}</strong>
-            </span>
-          </div>
-        </div>
+          <figcaption className="mono">{t.hero.coreRule}</figcaption>
+        </figure>
       </div>
-      <div className="hero-strip wrap">
-        {t.hero.strip.map((label) => (
-          <span key={label}>{label}</span>
-        ))}
+      <div className="wrap">
+        <ol className="hero-index">
+          {t.hero.strip.map((label, i) => (
+            <li key={label}>
+              <span className="mono">0{i + 1}</span>
+              {label}
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
 }
+
 export function Workflow() {
   const { t } = useI18n();
   return (
     <section className="workflow wrap" aria-labelledby="workflow-heading">
-      <div className="section-intro">
-        <span className="eyebrow">{t.workflow.eyebrow}</span>
+      <div className="section-head">
+        <p className="eyebrow">{t.workflow.eyebrow}</p>
         <h2 id="workflow-heading">
-          {t.workflow.titleLine1}
-          <br />
-          {t.workflow.titleLine2}
+          {t.workflow.titleLine1} {t.workflow.titleLine2}
         </h2>
-        <p>{t.workflow.description}</p>
-        <a className="text-link" href="/polevaya-geologicheskaya-dokumentatsiya" hrefLang="ru">
-          {t.workflow.fieldGuide}
+        <p className="lead">{t.workflow.description}</p>
+        <a
+          className="text-link"
+          href="/polevaya-geologicheskaya-dokumentatsiya"
+          hrefLang="ru"
+        >
+          {t.workflow.fieldGuide} <ArrowRight size={16} aria-hidden="true" />
         </a>
       </div>
-      <div className="workflow-steps">
+      <ol className="workflow-steps">
         {t.workflow.steps.map(([n, title, text]) => (
-          <div className="workflow-step" key={n}>
+          <li className="workflow-step" key={n}>
             <span className="mono step-number">{n}</span>
             <h3>{title}</h3>
             <p>{text}</p>
-            <ArrowUpRight size={20} aria-hidden="true" />
-          </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   );
 }
