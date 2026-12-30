@@ -27,7 +27,7 @@ export const fieldDocumentationContent = `<main id="main">
       <h2 id="demo-heading">Пример работы на демонстрационном проекте</h2>
       <p>На профиле ПР-10 показаны четыре скважины глубиной 350–550 м. Программа использовала отметки устьев, траектории и литологические интервалы, чтобы построить разрез с масштабом и легендой.</p>
       <figure>
-        <img src="/examples/section-ui.webp" width="1372" height="880" alt="Разрез ПР-10 с четырьмя скважинами, литологическими колонками и условными обозначениями" loading="lazy" decoding="async">
+        <img src="/examples/section-ui.webp" width="2000" height="1250" alt="Разрез ПР-10 с четырьмя скважинами, литологическими колонками и условными обозначениями" loading="lazy" decoding="async">
         <figcaption>Разрез ПР-10 в GeoCore.Vista. Источник — встроенный демонстрационный проект.</figcaption>
       </figure>
       <ul class="field-links">

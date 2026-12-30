@@ -101,7 +101,7 @@ export const translations = {
             "Поиск и единая структура данных",
           ],
           image: "projects-ui.webp",
-          caption: "Реальная папка проекта · Бурабай-Жалгызагаш",
+          caption: "Реальная папка проекта · Геокор-Демо",
         },
         {
           name: "Карта и разрез",
@@ -118,14 +118,14 @@ export const translations = {
         {
           name: "Документация",
           title: "Поинтервальное ведение журналов.",
-          text: "Экран литологического журнала BUR-26-001. Глубинные интервалы, первичная порода и наблюдения сохраняются в связанном контексте скважины.",
+          text: "Экран литологического журнала BUR-26-004. Глубинные интервалы, первичная порода и наблюдения сохраняются в связанном контексте скважины.",
           points: [
             "Литология · изменения · минерализация",
             "Прожилки · тектоника · техника · инклинометрия",
             "Интервалы, описания и проверка границ",
           ],
           image: "journal-ui.webp",
-          caption: "Реальный журнал · BUR-26-001",
+          caption: "Реальный журнал · BUR-26-004",
         },
         {
           name: "Керн и QA/QC",
@@ -137,19 +137,19 @@ export const translations = {
             "Рядовые пробы, CRM, Blank и дубликаты",
           ],
           image: "sampling-ui.webp",
-          caption: "Реальный модуль опробования · BUR-26-001",
+          caption: "Реальный модуль опробования · BUR-26-004",
         },
         {
           name: "Ежедневные сводки",
-          title: "Сводка буровых работ и аналитика смен.",
-          text: "Авторасчёт глубин «От / До», метража за смену и накопленного бурения с привязкой к проекту, скважине, буровому станку и смене. Динамика проходки по дням, ведомость смен и выгрузка в PDF A4 / Excel.",
+          title: "Сколько сделано за день.",
+          text: "Сводка считает метры документации и рейсов и число проб за выбранный день. График показывает, в какие дни норма выполнена, а в какие нет.",
           points: [
-            "Авторасчёт проходки, накопленного метража и выхода керна",
-            "Прогресс по скважинам и суточная динамика бурения (план / факт)",
-            "Импорт из рейсов скважины или Excel, экспорт в PDF A4 и CSV",
+            "Документация, рейсы и пробы за день и всего",
+            "Выполнение нормы по дням",
+            "Итоги по проекту и по каждому сотруднику",
           ],
-          image: "daily-reports-ui.svg",
-          caption: "Реальная сводка буровых работ · BUR-26-001",
+          image: "daily-reports-ui.webp",
+          caption: "Реальная сводка · учебный проект, условные даты",
         },
         {
           name: "Документы",
@@ -185,7 +185,7 @@ export const translations = {
           download: "geocore-section.svg",
           format: "Скачать разрез SVG",
           detail:
-            "Исходный экспорт renderer приложения · 4 скважины / 11 обозначений",
+            "Исходный экспорт renderer приложения · 4 скважины / 13 обозначений",
           page: false,
         },
         {
@@ -443,7 +443,7 @@ export const translations = {
             "Іздеу және бірыңғай деректер құрылымы",
           ],
           image: "projects-ui.webp",
-          caption: "Жобаның нақты бумасы · Бурабай-Жалғызағаш",
+          caption: "Жобаның нақты бумасы · Геокор-Демо",
         },
         {
           name: "Карта және қима",
@@ -460,14 +460,14 @@ export const translations = {
         {
           name: "Құжаттама",
           title: "Журналдарды интервал бойынша жүргізу.",
-          text: "BUR-26-001 литологиялық журналының экраны. Тереңдік интервалдары, бастапқы таужыныс және бақылаулар ұңғыманың біртұтас контексінде сақталады.",
+          text: "BUR-26-004 литологиялық журналының экраны. Тереңдік интервалдары, бастапқы таужыныс және бақылаулар ұңғыманың біртұтас контексінде сақталады.",
           points: [
             "Литология · өзгерістер · минералдану",
             "Желілер · тектоника · техника · инклинометрия",
             "Интервалдар, сипаттамалар және шекараларды тексеру",
           ],
           image: "journal-ui.webp",
-          caption: "Нақты журнал · BUR-26-001",
+          caption: "Нақты журнал · BUR-26-004",
         },
         {
           name: "Керн және QA/QC",
@@ -479,19 +479,19 @@ export const translations = {
             "Қатардағы сынамалар, CRM, Blank және телнұсқалар",
           ],
           image: "sampling-ui.webp",
-          caption: "Сынама алудың нақты модулі · BUR-26-001",
+          caption: "Сынама алудың нақты модулі · BUR-26-004",
         },
         {
           name: "Күнделікті мәліметтер",
-          title: "Бұрғылау жұмыстарының мәліметі және ауысым аналитикасы.",
-          text: "Жобаға, ұңғымаға, бұрғылау станогына және ауысымға байланыстыра отырып, «Бастап / Дейін» тереңдіктерін, ауысымдағы метражды және жинақталған бұрғылауды автоесептеу. Күндер бойынша өтім динамикасы және PDF A4 / Excel экспорты.",
+          title: "Бір күнде не істелді.",
+          text: "Мәлімет таңдалған күнгі құжаттама мен рейс метрлерін және сынама санын есептейді. График норманың қай күні орындалғанын, қай күні орындалмағанын көрсетеді.",
           points: [
-            "Өтімді, жинақталған метражды және керн шығымын автоесептеу",
-            "Ұңғымалар бойынша прогресс және тәуліктік бұрғылау динамикасы (жоспар / факт)",
-            "Ұңғыма рейстерінен немесе Excel-ден импорттау, PDF A4 және CSV экспорты",
+            "Күндік және жалпы құжаттама, рейстер мен сынамалар",
+            "Норманың күндер бойынша орындалуы",
+            "Жоба және әр қызметкер бойынша қорытынды",
           ],
-          image: "daily-reports-ui.svg",
-          caption: "Бұрғылау жұмыстарының нақты мәліметі · BUR-26-001",
+          image: "daily-reports-ui.webp",
+          caption: "Нақты мәлімет · оқу жобасы, шартты күндер",
         },
         {
           name: "Құжаттар",
@@ -527,7 +527,7 @@ export const translations = {
           download: "geocore-section.svg",
           format: "SVG қимасын жүктеу",
           detail:
-            "Қосымша renderer-інің бастапқы экспорты · 4 ұңғыма / 11 белгілеу",
+            "Қосымша renderer-інің бастапқы экспорты · 4 ұңғыма / 13 белгілеу",
           page: false,
         },
         {
@@ -784,7 +784,7 @@ export const translations = {
             "Instant search and unified data structure",
           ],
           image: "projects-ui.webp",
-          caption: "Actual project folder · Burabay-Zhalgyzagash",
+          caption: "Actual project folder · GeoCore Demo",
         },
         {
           name: "Map & Section",
@@ -801,14 +801,14 @@ export const translations = {
         {
           name: "Logging",
           title: "Interval-based geological logs.",
-          text: "Lithology log screen for hole BUR-26-001. Depth intervals, primary rock types, and observations stay linked to the drillhole context.",
+          text: "Lithology log screen for hole BUR-26-004. Depth intervals, primary rock types, and observations stay linked to the drillhole context.",
           points: [
             "Lithology · alteration · mineralization",
             "Veining · structure · drilling · downhole survey",
             "Intervals, descriptions, and boundary validation",
           ],
           image: "journal-ui.webp",
-          caption: "Actual logging view · BUR-26-001",
+          caption: "Actual logging view · BUR-26-004",
         },
         {
           name: "Core & QA/QC",
@@ -820,19 +820,19 @@ export const translations = {
             "Primary samples, CRMs, blanks, and duplicates",
           ],
           image: "sampling-ui.webp",
-          caption: "Actual sampling & QA/QC module · BUR-26-001",
+          caption: "Actual sampling & QA/QC module · BUR-26-004",
         },
         {
           name: "Daily Reports",
-          title: "Daily drilling shift reports & progress analytics.",
-          text: "Automatic calculation of From / To depths, shift advance, and cumulative footage linked to project, drillhole, rig, and shift. Daily drilling dynamics, shift logbook, and PDF A4 / Excel exports.",
+          title: "What got done today.",
+          text: "The summary counts metres logged, metres drilled and samples for the selected day. The chart shows which days met the target and which did not.",
           points: [
-            "Auto-calculated shift advance, cumulative meters, and core recovery",
-            "Borehole progress tracking and daily plan vs. actual dynamics",
-            "Populate from drill runs or Excel, export to PDF A4 and CSV",
+            "Logging, runs and samples, per day and in total",
+            "Target completion by day",
+            "Totals by project and by employee",
           ],
-          image: "daily-reports-ui.svg",
-          caption: "Actual drill shift report · BUR-26-001",
+          image: "daily-reports-ui.webp",
+          caption: "Actual summary view · training project, sample dates",
         },
         {
           name: "Documents",
@@ -868,7 +868,7 @@ export const translations = {
           download: "geocore-section.svg",
           format: "Download SVG section",
           detail:
-            "Native output from application renderer · 4 holes / 11 legend items",
+            "Native output from application renderer · 4 holes / 13 legend items",
           page: false,
         },
         {
